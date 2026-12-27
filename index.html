@@ -3,19 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>To-Do List Application</title>
+<title>My Daily Tasks</title>
 <link rel="stylesheet" href="css/style.css">
 <style>
-body{font-family:Arial;background:#ffe6f0;text-align:center;padding:20px}
+body{font-family:Arial;background:#ffe6f0;text-align:center;padding:20px;margin:0}
 h1{color:#d63384}
-input,select{padding:10px;margin:5px;border:1px solid #ccc;border-radius:5px}
+input,select{padding:10px;margin:5px;border:1px solid #ccc;border-radius:5px;max-width:90%}
 button{background:#ff69b4;color:white;border:none;padding:10px 15px;margin:5px;border-radius:5px;cursor:pointer}
-.task{background:white;padding:12px;margin:10px auto;max-width:600px;border-radius:8px;text-align:left}
+.task{background:white;padding:12px;margin:10px auto;max-width:650px;border-radius:8px;text-align:left;box-shadow:0 2px 5px #ddd}
 .done{text-decoration:line-through;color:gray}
+.High{background:red;color:white;padding:3px 8px;border-radius:10px}
+.Medium{background:orange;color:white;padding:3px 8px;border-radius:10px}
+.Low{background:green;color:white;padding:3px 8px;border-radius:10px}
+@media(max-width:600px){button,input,select{width:90%}.task{margin:10px}}
 </style>
 </head>
 <body>
-<h1>🌸 My To-Do List 🌸</h1>
+<h1>🌸 My Daily Tasks 🌸</h1>
 <input id="task" placeholder="Enter a new task">
 <input type="date" id="date">
 <select id="priority">
@@ -26,12 +30,12 @@ button{background:#ff69b4;color:white;border:none;padding:10px 15px;margin:5px;b
 <button onclick="addTask()">Add Task</button>
 <br>
 <button onclick="showTasks('All')">All</button>
+<button onclick="showTasks('Active')">Active</button>
 <button onclick="showTasks('Completed')">Completed</button>
-<button onclick="showTasks('Pending')">Pending</button>
 <div id="list"></div>
 <script>
 let tasks=[
-{text:"Complete HTML Assignment",date:"2026-12-28",priority:"High",done:false},
+{text:"Complete HTML Assignment",date:"2026-12-28",priority:"High",done:true},
 {text:"Practice CSS Styling",date:"2026-12-29",priority:"Medium",done:false},
 {text:"Learn JavaScript Basics",date:"2026-12-30",priority:"High",done:false},
 {text:"Upload Project on GitHub",date:"2026-12-31",priority:"Medium",done:false},
@@ -43,9 +47,10 @@ filter=f;
 let html="";
 tasks.forEach(function(t,i){
 if(filter=="Completed" && !t.done) return;
-if(filter=="Pending" && t.done) return;
-html+="<div class='task'><span class='"+(t.done?"done":"")+"'>"+t.text+"</span><br>📅 "+t.date+" | ⭐ "+t.priority+"<br>";
-html+="<button onclick='toggleTask("+i+")'>Complete</button>";
+if(filter=="Active" && t.done) return;
+html+="<div class='task'><input type='checkbox' "+(t.done?"checked":"")+" onclick='toggleTask("+i+")'> ";
+html+="<span class='"+(t.done?"done":"")+"'>"+t.text+"</span><br>📅 "+t.date+" ";
+html+="<span class='"+t.priority+"'>"+t.priority+"</span><br>";
 html+="<button onclick='editTask("+i+")'>Edit</button>";
 html+="<button onclick='deleteTask("+i+")'>Delete</button></div>";
 });
