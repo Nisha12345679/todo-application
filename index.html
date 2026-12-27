@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Daily Tasks</title>
+<style>
+body{font-family:Arial,sans-serif;background:#ffe4ec;margin:0;padding:20px}
+.box{max-width:500px;margin:auto;background:white;padding:25px;border-radius:15px;box-shadow:0 4px 15px #ccc}
+h1{color:#d6336c;text-align:center}
+p{text-align:center;color:#555}
+input{width:70%;padding:12px;border:2px solid #f783ac;border-radius:8px}
+button{padding:12px 18px;background:#d6336c;color:white;border:none;border-radius:8px;cursor:pointer}
+li{background:#fff0f6;margin:10px 0;padding:12px;border-radius:8px;list-style:none}
+ul{padding:0}
+.done{text-decoration:line-through;color:gray}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>🌸 My Daily Tasks</h1>
+<p>Assalam-o-Alaikum! I am Nisha. These are my daily tasks.</p>
+<input type="text" id="task" placeholder="Write a new task...">
+<button onclick="addTask()">Add</button>
+<ul id="list">
+<li>📚 Study HTML and CSS</li>
+<li>💻 Practice on GitHub</li>
+<li>📖 Read a book</li>
+<li>🚶‍♀️ Evening walk</li>
+</ul>
+</div>
+<script>
+function addTask(){
+let input=document.getElementById("task");
+if(input.value==""){alert("Please write a task first");return;}
+let li=document.createElement("li");
+li.innerText="✅ "+input.value;
+li.onclick=function(){li.classList.toggle("done");}
+document.getElementById("list").appendChild(li);
+input.value="";
+}
+</script>
+</body>
+</html>
