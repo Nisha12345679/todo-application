@@ -3,97 +3,70 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Daily Tasks</title>
+<title>To-Do List Application</title>
 <link rel="stylesheet" href="css/style.css">
 <style>
-body{font-family:Arial,sans-serif;background:#ffeef5;margin:0;padding:20px}
-.box{max-width:650px;margin:auto;background:white;padding:25px;border-radius:15px}
-h1{color:#d6336c;text-align:center}
-p{text-align:center;color:#555}
-form{display:flex;gap:8px;flex-wrap:wrap}
-input,select{padding:11px;border:2px solid #f3a6c2;border-radius:8px;flex:1}
-button{padding:11px 16px;background:#d6336c;color:white;border:none;border-radius:8px}
-.filters{text-align:center;margin:18px 0}
-.filters button{background:#fff0f6;color:#d6336c;margin:3px}
-ul{padding:0}
-li{background:#fff0f6;margin:10px 0;padding:12px;border-radius:10px;list-style:none}
-.done{text-decoration:line-through;color:#888}
-.high{background:#ffcccc;color:#a00;padding:3px 8px;border-radius:10px}
-.medium{background:#fff3cd;color:#856404;padding:3px 8px;border-radius:10px}
-.low{background:#d4edda;color:#155724;padding:3px 8px;border-radius:10px}
-.small{padding:6px 10px;margin-left:5px}
-footer{text-align:center;color:#888;margin-top:20px}
-@media(max-width:600px){form{flex-direction:column}input,select,button{width:100%}}
-</style>
-</head>
-<body>
-<main class="box">
-<header>
-<h1>🌸 My Daily Tasks</h1>
-<p>Assalam-o-Alaikum! I am Nisha. These are my daily tasks.</p>
-</header>
-<section>
-<form>
-<input type="text" placeholder="Write a new task...">
-<input type="date">
-<select><option>Low</option><option>Medium</option><option>High</option></select>
-<button type="button">Add Task</button>
-</form>
-<div class="filters">
-<button>All</button><button>Active</button><button>Completed</button>
-</div>
-<ul>
-<li><input type="checkbox"> 📚 Study HTML and CSS <span class="high">High</span> 2026-12-28 <button class="small">Edit</button><button class="small">Delete</button></li>
-<li><input type="checkbox"> 💻 Practice on GitHub <span class="medium">Medium</span> 2026-12-29 <button class="small">Edit</button><button class="small">Delete</button></li>
-<li><input type="checkbox" checked> <span class="done">📖 Read a book</span> <span class="low">Low</span> 2026-12-27 <button class="small">Edit</button><button class="small">Delete</button></li>
-<li><input type="checkbox"> 🚶 Evening walk <span class="low">Low</span> 2026-12-28 <button class="small">Edit</button><button class="small">Delete</button></li>
-<li><input type="checkbox"> 📝 Complete DigiSkills exercise <span class="high">High</span> 2027-01-02 <button class="small">Edit</button><button class="small">Delete</button></li>
-</ul>
-</section>
-<footer>Made by Nisha</footer>
-</main>
-</body>
-</html> html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Daily Tasks</title>
-<style>
-body{font-family:Arial,sans-serif;background:#ffe4ec;margin:0;padding:20px}
-.box{max-width:500px;margin:auto;background:white;padding:25px;border-radius:15px;box-shadow:0 4px 15px #ccc}
-h1{color:#d6336c;text-align:center}
-p{text-align:center;color:#555}
-input{width:70%;padding:12px;border:2px solid #f783ac;border-radius:8px}
-button{padding:12px 18px;background:#d6336c;color:white;border:none;border-radius:8px;cursor:pointer}
-li{background:#fff0f6;margin:10px 0;padding:12px;border-radius:8px;list-style:none}
-ul{padding:0}
+body{font-family:Arial;background:#ffe6f0;text-align:center;padding:20px}
+h1{color:#d63384}
+input,select{padding:10px;margin:5px;border:1px solid #ccc;border-radius:5px}
+button{background:#ff69b4;color:white;border:none;padding:10px 15px;margin:5px;border-radius:5px;cursor:pointer}
+.task{background:white;padding:12px;margin:10px auto;max-width:600px;border-radius:8px;text-align:left}
 .done{text-decoration:line-through;color:gray}
 </style>
 </head>
 <body>
-<div class="box">
-<h1>🌸 My Daily Tasks</h1>
-<p>Assalam-o-Alaikum! I am Nisha. These are my daily tasks.</p>
-<input type="text" id="task" placeholder="Write a new task...">
-<button onclick="addTask()">Add</button>
-<ul id="list">
-<li>📚 Study HTML and CSS</li>
-<li>💻 Practice on GitHub</li>
-<li>📖 Read a book</li>
-<li>🚶‍♀️ Evening walk</li>
-</ul>
-</div>
+<h1>🌸 My To-Do List 🌸</h1>
+<input id="task" placeholder="Enter a new task">
+<input type="date" id="date">
+<select id="priority">
+<option>High</option>
+<option selected>Medium</option>
+<option>Low</option>
+</select>
+<button onclick="addTask()">Add Task</button>
+<br>
+<button onclick="showTasks('All')">All</button>
+<button onclick="showTasks('Completed')">Completed</button>
+<button onclick="showTasks('Pending')">Pending</button>
+<div id="list"></div>
 <script>
-function addTask(){
-let input=document.getElementById("task");
-if(input.value==""){alert("Please write a task first");return;}
-let li=document.createElement("li");
-li.innerText="✅ "+input.value;
-li.onclick=function(){li.classList.toggle("done");}
-document.getElementById("list").appendChild(li);
-input.value="";
+let tasks=[
+{text:"Complete HTML Assignment",date:"2026-12-28",priority:"High",done:false},
+{text:"Practice CSS Styling",date:"2026-12-29",priority:"Medium",done:false},
+{text:"Learn JavaScript Basics",date:"2026-12-30",priority:"High",done:false},
+{text:"Upload Project on GitHub",date:"2026-12-31",priority:"Medium",done:false},
+{text:"Prepare Project Documentation",date:"2027-01-01",priority:"Low",done:false}
+];
+let filter="All";
+function showTasks(f){
+filter=f;
+let html="";
+tasks.forEach(function(t,i){
+if(filter=="Completed" && !t.done) return;
+if(filter=="Pending" && t.done) return;
+html+="<div class='task'><span class='"+(t.done?"done":"")+"'>"+t.text+"</span><br>📅 "+t.date+" | ⭐ "+t.priority+"<br>";
+html+="<button onclick='toggleTask("+i+")'>Complete</button>";
+html+="<button onclick='editTask("+i+")'>Edit</button>";
+html+="<button onclick='deleteTask("+i+")'>Delete</button></div>";
+});
+document.getElementById("list").innerHTML=html;
 }
+function addTask(){
+let text=document.getElementById("task").value;
+let date=document.getElementById("date").value;
+let priority=document.getElementById("priority").value;
+if(text==""){alert("Please enter a task");return;}
+tasks.push({text:text,date:date,priority:priority,done:false});
+document.getElementById("task").value="";
+showTasks(filter);
+}
+function toggleTask(i){tasks[i].done=!tasks[i].done;showTasks(filter);}
+function editTask(i){
+let text=prompt("Edit task",tasks[i].text);
+if(text){tasks[i].text=text;showTasks(filter);}
+}
+function deleteTask(i){tasks.splice(i,1);showTasks(filter);}
+showTasks("All");
 </script>
 </body>
 </html>
