@@ -4,6 +4,61 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My Daily Tasks</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+body{font-family:Arial,sans-serif;background:#ffeef5;margin:0;padding:20px}
+.box{max-width:650px;margin:auto;background:white;padding:25px;border-radius:15px}
+h1{color:#d6336c;text-align:center}
+p{text-align:center;color:#555}
+form{display:flex;gap:8px;flex-wrap:wrap}
+input,select{padding:11px;border:2px solid #f3a6c2;border-radius:8px;flex:1}
+button{padding:11px 16px;background:#d6336c;color:white;border:none;border-radius:8px}
+.filters{text-align:center;margin:18px 0}
+.filters button{background:#fff0f6;color:#d6336c;margin:3px}
+ul{padding:0}
+li{background:#fff0f6;margin:10px 0;padding:12px;border-radius:10px;list-style:none}
+.done{text-decoration:line-through;color:#888}
+.high{background:#ffcccc;color:#a00;padding:3px 8px;border-radius:10px}
+.medium{background:#fff3cd;color:#856404;padding:3px 8px;border-radius:10px}
+.low{background:#d4edda;color:#155724;padding:3px 8px;border-radius:10px}
+.small{padding:6px 10px;margin-left:5px}
+footer{text-align:center;color:#888;margin-top:20px}
+@media(max-width:600px){form{flex-direction:column}input,select,button{width:100%}}
+</style>
+</head>
+<body>
+<main class="box">
+<header>
+<h1>🌸 My Daily Tasks</h1>
+<p>Assalam-o-Alaikum! I am Nisha. These are my daily tasks.</p>
+</header>
+<section>
+<form>
+<input type="text" placeholder="Write a new task...">
+<input type="date">
+<select><option>Low</option><option>Medium</option><option>High</option></select>
+<button type="button">Add Task</button>
+</form>
+<div class="filters">
+<button>All</button><button>Active</button><button>Completed</button>
+</div>
+<ul>
+<li><input type="checkbox"> 📚 Study HTML and CSS <span class="high">High</span> 2026-12-28 <button class="small">Edit</button><button class="small">Delete</button></li>
+<li><input type="checkbox"> 💻 Practice on GitHub <span class="medium">Medium</span> 2026-12-29 <button class="small">Edit</button><button class="small">Delete</button></li>
+<li><input type="checkbox" checked> <span class="done">📖 Read a book</span> <span class="low">Low</span> 2026-12-27 <button class="small">Edit</button><button class="small">Delete</button></li>
+<li><input type="checkbox"> 🚶 Evening walk <span class="low">Low</span> 2026-12-28 <button class="small">Edit</button><button class="small">Delete</button></li>
+<li><input type="checkbox"> 📝 Complete DigiSkills exercise <span class="high">High</span> 2027-01-02 <button class="small">Edit</button><button class="small">Delete</button></li>
+</ul>
+</section>
+<footer>Made by Nisha</footer>
+</main>
+</body>
+</html> html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Daily Tasks</title>
 <style>
 body{font-family:Arial,sans-serif;background:#ffe4ec;margin:0;padding:20px}
 .box{max-width:500px;margin:auto;background:white;padding:25px;border-radius:15px;box-shadow:0 4px 15px #ccc}
